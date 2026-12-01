@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/blog", "destination": "/blog/dist/index.html" },
+    { "source": "/blog/:path*", "destination": "/blog/dist/:path*" }
+  ]
+}

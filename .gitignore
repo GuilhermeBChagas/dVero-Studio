@@ -2,8 +2,8 @@
 node_modules/
 package-lock.json
 
-# Build do blog (Astro)
-blog/dist/
+# Build do blog (Astro) - comentado para commitar dist e servir estático no Vercel
+# blog/dist/
 
 # Editor local / cache
 .env
