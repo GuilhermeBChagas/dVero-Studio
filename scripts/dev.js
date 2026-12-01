@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
 
-const PORT = Number(process.argv[process.argv.indexOf('--port') + 1] || process.env.PORT || 3000);
+const PORT = Number(process.env.PORT || 3000);
 const ROOT = process.cwd();
 
 function serveFile(res, filePath, contentType = null) {

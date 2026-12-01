@@ -1,6 +1,7 @@
 {
   "name": "dvero-studio",
   "version": "1.0.0",
+  "type": "module",
   "private": true,
   "description": "d'Verô Studio — Site institucional estático com blog em Astro",
   "scripts": {
