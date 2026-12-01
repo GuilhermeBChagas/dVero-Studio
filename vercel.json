@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "public": true,
+  "routes": [
+    {
+      "src": "/assets/images/(.*)",
+      "headers": {
+        "cache-control": "public, max-age=86400, immutable"
+      }
+    },
+    {
+      "src": "/(.*\\.(?:jpg|jpeg|png|webp|gif|avif))",
+      "headers": {
+        "cache-control": "public, max-age=86400"
+      }
+    },
+    {
+      "src": "/blog$",
+      "dest": "/blog/dist/index.html"
+    },
+    {
+      "src": "/blog/(.*)",
+      "dest": "/blog/dist/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Dependências
+node_modules/
+package-lock.json
+
+# Build do blog (Astro)
+blog/dist/
+
+# Editor local / cache
+.env
+.env.local
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
