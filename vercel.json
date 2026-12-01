@@ -21,20 +21,28 @@
   ],
   "rewrites": [
     {
-      "source": "/_astro/(.*)",
-      "destination": "/blog/dist/_astro/$1"
+      "source": "/_astro/:path*",
+      "destination": "/blog/dist/_astro/:path*"
+    },
+    {
+      "source": "/blog/_astro/:path*",
+      "destination": "/blog/dist/_astro/:path*"
     },
     {
       "source": "/blog",
       "destination": "/blog/dist/index.html"
     },
     {
-      "source": "/blog/(.*)",
-      "destination": "/blog/dist/$1"
+      "source": "/blog/",
+      "destination": "/blog/dist/index.html"
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/blog/:slug",
+      "destination": "/blog/dist/:slug/index.html"
+    },
+    {
+      "source": "/blog/:slug/",
+      "destination": "/blog/dist/:slug/index.html"
     }
   ]
 }
