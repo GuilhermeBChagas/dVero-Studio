@@ -1,242 +1,855 @@
 ---
-import '../content/config.ts';
-import { getCollection } from 'astro:content';
-
 interface Props {
   title?: string;
   description?: string;
 }
 
-const { title = 'd’Verô Studio · Blog', description } = Astro.props as Props;
-
-const allPosts = await getCollection('blog');
-const recentPosts = allPosts.sort((a, b) => b.data.valueOf() - a.data.valueOf()).slice(0, 3);
+const {
+  title = 'Blog · d’Verô Studio',
+  description = 'Reflexões sobre identidade visual, branding e embalagens para marcas com propósito.',
+} = Astro.props as Props;
 ---
 
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#F7F5EE" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      id="brand-manual-fonts"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
     />
-    <style>
-      :root {
-        --bg: #f2f0e9;
-        --paper: #eae7df;
-        --ink: #243c30;
-        --muted: #737b71;
-        --line: #c9cec5;
-        --accent: #637965;
-        --soft: #dce3d8;
-        --white: #faf9f5;
+    <style is:global>
+      :root,
+      body {
+        --bg: #F7F5EE;
+        --paper: #F7F5EE;
+        --ink: #0B3D2E;
+        --muted: #515D56;
+        --line: rgba(11, 61, 46, .28);
+        --accent: #0B3D2E;
+        --soft: #E8EDE7;
+        --white: #FFFFFF;
         --max: 1320px;
+        --type-hero: clamp(40px, 5.2vw, 72px);
+        --type-title: clamp(32px, 3.6vw, 48px);
+        --type-subtitle: 26px;
+        --type-body: 18px;
+        --type-small: 14px;
+        --type-label: 14px;
+        --type-control: 15px;
       }
-      * { box-sizing: border-box }
-      html { scroll-behavior: smooth }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        max-width: 100%;
+      }
+
       body {
         margin: 0;
         background: var(--bg);
-        color: var(--ink);
-        font-family: 'DM Sans', sans-serif;
+        color: #0D0D0D;
+        font-family: Inter, Arial, sans-serif;
+        font-size: 1rem;
         font-weight: 400;
+        line-height: 1.65;
         -webkit-font-smoothing: antialiased;
+        max-width: 100%;
       }
-      a { color: inherit; text-decoration: none }
-      .wrap { width: min(calc(100% - 100px), var(--max)); margin: auto }
-      header {
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+
+      img,
+      svg {
+        max-width: 100%;
+      }
+
+      ::selection {
+        background: var(--soft);
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid #0B3D2E;
+        outline-offset: 4px;
+      }
+
+      .wrap {
+        width: min(calc(100% - 100px), var(--max));
+        margin: auto;
+        min-width: 0;
+      }
+
+      /* Header — idêntico ao site original */
+      .header {
         height: 98px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         border-bottom: 1px solid var(--line);
-        position: sticky;
-        top: 0;
-        background: var(--bg);
-        z-index: 50;
+        position: relative;
+        z-index: 10;
       }
+
       .logo {
-        font-family: Manrope, sans-serif;
-        font-size: 25px;
-        letter-spacing: -1.6px;
-        font-weight: 650;
-        color: var(--ink);
+        display: inline-flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 1px;
+        letter-spacing: normal;
       }
-      .nav { display: flex; align-items: center; gap: 34px }
-      .nav a {
-        font-size: 12px;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        color: var(--ink);
-      }
-      .nav a:hover { color: var(--accent) }
-      .button {
-        background: var(--ink);
-        border: 1px solid var(--ink);
-        color: #fff;
-        padding: 19px 22px;
-        font-size: 15px;
-        font-family: inherit;
-        font-weight: 400;
-        text-align: left;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        cursor: pointer;
-      }
-      .button:hover { background: #405a47 }
-      .button svg { width: 25px; height: 25px; flex-shrink: 0; margin-left: 24px }
-      main { padding: 90px 0 110px }
-      footer {
-        display: flex;
-        justify-content: space-between;
-        gap: 25px;
-        padding: 50px 0 65px;
-        font-size: 13px;
-        color: var(--muted);
-        border-top: 1px solid var(--line);
-      }
-      .footer .logo { color: var(--ink); font-family: Manrope, sans-serif; font-size: 25px; letter-spacing: -1.6px; font-weight: 650 }
-      .eyebrow {
-        font-size: 12px;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        font-weight: 500;
-        color: var(--muted);
-        margin-bottom: 24px;
+
+      .logo .brand-since-frame {
         display: block;
+        position: relative;
+        width: 190px;
+        aspect-ratio: 450 / 185;
+        overflow: hidden;
       }
+
+      .logo .brand-since-image {
+        position: absolute;
+        width: 260%;
+        max-width: none;
+        height: auto;
+        left: -81.1111%;
+        top: -54.0541%;
+        filter: url(#brand-since-clean);
+        object-fit: initial;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(14px, 1.8vw, 27px);
+      }
+
+      .nav a {
+        font-family: Montserrat, Arial, sans-serif;
+        font-weight: 500;
+        line-height: 1.5;
+        font-size: 14px;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: #0B3D2E;
+      }
+
+      .nav a:hover {
+        color: var(--accent);
+      }
+
+      .nav .nav-featured {
+        color: #111;
+        font-weight: 600;
+        border: 1px solid #111;
+        padding: 10px 16px;
+      }
+
+      .nav .nav-featured:hover,
+      .nav .nav-featured[aria-current="page"] {
+        background: #0B3D2E;
+        border-color: #0B3D2E;
+        color: #fff;
+      }
+
+      .nav .nav-contact {
+        font-size: 10px;
+        border-bottom: 1px solid #111;
+        padding: 10px 0;
+      }
+
+      .menu-button {
+        display: none;
+        background: none;
+        border: 0;
+        font-family: Montserrat, Arial, sans-serif;
+        font-weight: 500;
+        font-size: 13px;
+        color: var(--ink);
+      }
+
+      .header .header-social {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+        order: 4;
+        margin-left: 12px;
+        position: relative;
+        z-index: 30;
+      }
+
+      .header-social a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        color: #0B3D2E;
+        border: 1px solid transparent;
+        border-radius: 50%;
+        transition: background .18s ease;
+      }
+
+      .header-social a:hover {
+        background: var(--soft);
+      }
+
+      .header-social a:focus-visible {
+        outline: 2px solid #0B3D2E;
+        outline-offset: 2px;
+      }
+
+      .header-social svg {
+        display: block;
+        width: 22px;
+        height: 22px;
+      }
+
+      /* Tipografia & Estrutura Editorial */
+      main {
+        min-width: 0;
+      }
+
+      .eyebrow,
+      .section-head,
+      .tag,
+      .back-link,
+      .post-meta {
+        font-family: Montserrat, Arial, sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 1.5;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+        color: #0B3D2E;
+      }
+
+      .page-top {
+        padding: 95px 0 60px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .page-top h1 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 400;
+        letter-spacing: -.025em;
+        color: #0B3D2E;
+        font-size: var(--type-hero);
+        line-height: 1.12;
+        max-width: 1100px;
+        margin: 42px 0 15px;
+      }
+
+      .page-top p {
+        font-family: Inter, Arial, sans-serif;
+        font-size: var(--type-body);
+        line-height: 1.75;
+        color: #515D56;
+        max-width: 750px;
+        margin: 0;
+      }
+
       .section {
         padding: 110px 0;
         border-bottom: 1px solid var(--line);
       }
+
       .section-head {
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 3px;
-        margin-bottom: 85px;
-        color: var(--muted);
-        font-weight: 500;
+        margin-bottom: 55px;
       }
-      h1, h2 { font-family: Manrope, sans-serif; font-weight: 400; letter-spacing: -.065em; margin-top: 0 }
-      h1 {
-        font-size: clamp(64px, 8.1vw, 140px);
-        line-height: 1.06;
-        max-width: 1100px;
-        margin: 72px 0 65px;
+
+      h1,
+      h2,
+      h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 400;
+        letter-spacing: -.025em;
+        color: #0B3D2E;
+        margin-top: 0;
       }
-      h1 em { font-style: normal; color: #869387 }
+
       h2 {
-        font-size: clamp(48px, 6.4vw, 102px);
-        line-height: 1.08;
-        margin: 40px 0 24px;
+        font-size: var(--type-title);
+        line-height: 1.2;
+        margin-bottom: 24px;
       }
-      h3 { font-weight: 500; letter-spacing: -.03em; margin: 0 0 16px }
+
+      h3 {
+        font-size: var(--type-subtitle);
+        line-height: 1.3;
+        margin-bottom: 12px;
+      }
+
       p {
+        font-family: Inter, Arial, sans-serif;
+        font-size: var(--type-body);
+        line-height: 1.75;
+        color: #515D56;
         margin-top: 0;
         margin-bottom: 24px;
-        color: var(--muted);
-        font-size: clamp(18px, 2vw, 29px);
-        line-height: 1.65;
-        max-width: 760px;
       }
-      .desc {
-        font-size: clamp(18px, 2vw, 29px);
-        line-height: 1.65;
-        color: #5f6f61;
-        max-width: 760px;
-        margin: 0 0 75px;
+
+      .underlined {
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+        width: max-content;
+        max-width: 100%;
+        border-bottom: 1px solid #0B3D2E;
+        padding-bottom: 8px;
+        font-family: Montserrat, Arial, sans-serif;
+        font-weight: 500;
+        font-size: 15px;
+        line-height: 1.5;
+        color: #0B3D2E;
       }
-      .post-list { display: grid; gap: 32px; margin-top: 40px }
+
+      .underlined:hover {
+        opacity: .75;
+      }
+
+      .minimal-arrow {
+        width: 22px;
+        height: 22px;
+        display: inline-block;
+        vertical-align: middle;
+        flex-shrink: 0;
+      }
+
+      /* Lista de Artigos */
+      .post-list {
+        display: grid;
+        gap: 0;
+        border-top: 1px solid var(--line);
+      }
+
       .post-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 32px 48px;
+        align-items: center;
+        padding: 42px 0;
         border-bottom: 1px solid var(--line);
-        padding-bottom: 24px;
-        cursor: pointer;
       }
-      .post-card h3 { font-size: 25px; margin: 0 0 8px }
-      .post-card p { font-size: 18px; margin: 0 0 10px; color: var(--muted) }
-      .post-card small {
+
+      .post-card.no-image {
+        grid-template-columns: 1fr;
+      }
+
+      .post-card-body {
+        min-width: 0;
+      }
+
+      .post-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 18px;
+        font-size: 12px;
         color: var(--muted);
-        letter-spacing: 1.6px;
-        text-transform: uppercase;
-        font-size: 11px;
-        margin-bottom: 30px;
+        margin-bottom: 14px;
+      }
+
+      .post-card h3 {
+        font-size: clamp(26px, 2.8vw, 36px);
+        line-height: 1.22;
+        margin: 0 0 14px;
+        color: #0B3D2E;
+      }
+
+      .post-card:hover h3 {
+        opacity: .78;
+      }
+
+      .post-card p {
+        max-width: 68ch;
+        margin: 0 0 22px;
+      }
+
+      .post-card-thumb {
+        width: 280px;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background: var(--soft);
         display: block;
       }
+
+      .post-card-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform .4s ease;
+      }
+
+      .post-card:hover .post-card-thumb img {
+        transform: scale(1.025);
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 24px;
+      }
+
+      .tag {
+        font-size: 11px;
+        letter-spacing: .12em;
+        padding: 5px 11px;
+        border: 1px solid var(--line);
+        color: #0B3D2E;
+      }
+
+      /* Página de Artigo */
       .back-link {
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        margin-bottom: 24px;
+        font-size: 13px;
+        margin-bottom: 28px;
         color: var(--muted);
-        font-size: 14px;
-        text-transform: uppercase;
-        letter-spacing: 3px;
-        font-weight: 500;
       }
-      .back-link svg { width: 25px; height: 25px; flex-shrink: 0 }
-      .back-link:hover { color: var(--ink) }
+
+      .back-link:hover {
+        color: #0B3D2E;
+      }
+
+      .article-header {
+        padding: 70px 0 48px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .article-header h1 {
+        font-size: var(--type-hero);
+        line-height: 1.12;
+        max-width: 960px;
+        margin: 20px 0 20px;
+      }
+
+      .article-lead {
+        font-size: clamp(19px, 1.9vw, 22px);
+        line-height: 1.65;
+        color: #515D56;
+        max-width: 720px;
+        margin: 0 0 24px;
+      }
+
       .featured-image {
         width: 100%;
-        height: 390px;
+        max-height: 520px;
         object-fit: cover;
-        border-radius: 0;
-        margin-bottom: 24px;
-        background: var(--paper);
+        display: block;
+        margin: 48px 0 0;
+        background: var(--soft);
       }
-      .arrow {
-        display: inline-block;
-        width: 25px;
-        height: 25px;
-        flex-shrink: 0;
+
+      .article-content {
+        padding: 64px 0 90px;
+        border-bottom: 1px solid var(--line);
+        max-width: 72ch;
       }
-      .arrow svg { width: 100%; height: 100%; display: block; }
+
+      .article-content h1,
+      .article-content h2 {
+        font-size: clamp(28px, 3vw, 38px);
+        line-height: 1.24;
+        margin: 44px 0 18px;
+      }
+
+      .article-content h1:first-child,
+      .article-content h2:first-child {
+        margin-top: 0;
+      }
+
+      .article-content h3 {
+        font-size: 24px;
+        margin: 32px 0 14px;
+      }
+
+      .article-content p {
+        margin-bottom: 22px;
+      }
+
+      .article-content a {
+        color: #0B3D2E;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .article-content a:hover {
+        border-color: #0B3D2E;
+      }
+
+      .article-content ul,
+      .article-content ol {
+        font-family: Inter, Arial, sans-serif;
+        font-size: var(--type-body);
+        line-height: 1.75;
+        color: #515D56;
+        padding-left: 24px;
+        margin: 0 0 24px;
+      }
+
+      .article-content blockquote {
+        margin: 32px 0;
+        padding: 4px 0 4px 24px;
+        border-left: 2px solid #0B3D2E;
+        font-style: italic;
+        color: #0B3D2E;
+      }
+
+      /* Footer — idêntico ao site original */
+      .footer {
+        display: grid;
+        grid-template-columns: minmax(300px, 1.25fr) minmax(180px, 1fr) minmax(220px, 1fr);
+        align-items: start;
+        gap: 32px;
+        padding: 50px 0 32px;
+        font-size: 13px;
+        color: #515D56;
+      }
+
+      .footer > div {
+        min-width: 0;
+        line-height: 1.7;
+      }
+
+      .footer > div:first-child p {
+        white-space: nowrap;
+        margin: 18px 0 0;
+        font-size: 13px;
+        color: #515D56;
+      }
+
+      .footer > div:last-child {
+        text-align: right;
+      }
+
+      .footer-credits {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        border-top: 1px solid var(--line);
+        padding: 22px 0 32px;
+        color: #666;
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      /* Responsivo */
+      @media (min-width: 1181px) {
+        .header .nav {
+          gap: clamp(10px, 1.35vw, 20px);
+        }
+        .header .nav a {
+          font-size: 13px;
+          letter-spacing: .025em;
+        }
+      }
+
+      @media (max-width: 1180px) {
+        .header {
+          height: auto;
+          min-height: 90px;
+          justify-content: flex-start;
+          gap: 12px;
+        }
+        .header > .logo {
+          margin-right: auto;
+        }
+        .header .header-social {
+          order: 2;
+          margin-left: 0;
+        }
+        .header > .menu-button {
+          display: block;
+          order: 3;
+          min-height: 44px;
+          padding: 8px 0 8px 8px;
+        }
+        .header > .nav {
+          display: none;
+          order: 4;
+          position: absolute;
+          top: 90px;
+          left: -24px;
+          right: -24px;
+          background: var(--bg);
+          padding: 24px;
+          flex-direction: row;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 16px 22px;
+          border-bottom: 1px solid var(--line);
+        }
+        .header > .nav.open {
+          display: flex;
+        }
+      }
+
+      @media (max-width: 1000px) {
+        .footer {
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer > div:last-child {
+          text-align: left;
+          grid-column: 1 / -1;
+        }
+      }
+
       @media (max-width: 900px) {
-        .wrap { width: min(calc(100% - 48px), var(--max)) }
-        header { height: 82px }
-        .nav { gap: 28px }
-        .nav a { font-size: 11px; letter-spacing: 1.3px }
-        h1 { font-size: clamp(53px, 10.5vw, 95px); margin: 55px 0 }
-        h2 { font-size: clamp(48px, 11vw, 72px) }
-        .featured-image { height: 310px }
+        .wrap {
+          width: min(calc(100% - 48px), var(--max));
+        }
+        .section {
+          padding: 80px 0;
+        }
+        .post-card {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .post-card-thumb {
+          width: 100%;
+          max-width: 420px;
+        }
       }
-      @media (max-width: 560px) {
-        .wrap { width: calc(100% - 40px) }
-        header { height: 74px }
-        h1 { font-size: clamp(51px, 12vw, 78px); margin: 55px 0 }
-        h2 { font-size: clamp(48px, 11vw, 72px) }
-        p { font-size: 19px }
-        .featured-image { height: 330px }
+
+      @media (max-width: 620px) {
+        .wrap {
+          width: calc(100% - 36px);
+        }
+        .page-top {
+          padding: 54px 0 42px;
+        }
+        .section {
+          padding: 55px 0;
+        }
+        .section-head {
+          margin-bottom: 32px;
+        }
+        .footer {
+          grid-template-columns: 1fr;
+          gap: 22px;
+          padding: 36px 0 28px;
+        }
+        .footer > * {
+          margin: 0;
+        }
+        .footer > div:first-child p {
+          white-space: normal;
+          font-size: 13px;
+        }
+        .footer > div:last-child {
+          grid-column: auto;
+        }
+        .footer-credits {
+          flex-direction: column;
+          gap: 6px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .logo .brand-since-frame {
+          width: 160px;
+        }
+        p,
+        .page-top p,
+        .article-content ul,
+        .article-content ol {
+          font-size: 17px;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .header .logo .brand-since-frame {
+          width: 138px;
+        }
+        .header .header-social {
+          gap: 0;
+        }
+        .header {
+          gap: 6px;
+        }
+        .header > .menu-button {
+          font-size: 12px;
+          padding-left: 2px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *:before,
+        *:after {
+          transition: none !important;
+          animation: none !important;
+        }
       }
     </style>
   </head>
   <body>
+    <svg
+      id="brand-logo-color-defs"
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      aria-hidden="true"
+      focusable="false"
+      style="position:absolute;pointer-events:none"
+    >
+      <defs>
+        <filter id="brand-since-clean" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            in="SourceGraphic"
+            type="matrix"
+            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 0 0 0 1.3"
+            result="logo-mask"
+          />
+          <feFlood flood-color="#0B3D2E" result="logo-green" />
+          <feComposite in="logo-green" in2="logo-mask" operator="in" />
+        </filter>
+      </defs>
+    </svg>
+
     <div class="wrap">
-      <header>
-        <a href="/blog" class="logo">d’Verô Studio</a>
-        <nav class="nav">
-          <a href="/">Início</a>
-          <a href="/blog">Blog</a>
-          <a href="https://www.instagram.com/dverostudio/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <header class="header">
+        <a aria-label="d’Verô Studio, início" class="logo" href="/">
+          <span class="brand-since-frame">
+            <img
+              class="brand-image brand-since-image"
+              src="/assets/images/dvero-since-2013.jpeg"
+              alt="d’Verô — Since 2013"
+              width="1170"
+              height="419"
+              decoding="async"
+            />
+          </span>
+        </a>
+
+        <button aria-controls="nav" aria-expanded="false" class="menu-button" id="menuBtn">
+          MENU +
+        </button>
+
+        <nav class="nav" id="nav">
+          <a class="nav-featured" href="/blog" aria-current="page">Blog</a>
+          <a href="/#portfolio">Portfólio</a>
+          <a href="/#sobre">Sobre</a>
+          <a href="/#projetos-com-proposito">Projetos com propósito</a>
+          <a class="nav-featured" href="/#proposta">Pacotes</a>
+          <a class="nav-contact" href="/#contato">Vamos conversar</a>
         </nav>
-        <a href="/briefing" class="button">Briefing Express <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+
+        <div class="header-social" aria-label="Redes sociais e contato">
+          <a
+            href="https://www.instagram.com/dverostudio/"
+            target="_top"
+            rel="noopener noreferrer"
+            aria-label="Instagram da d’Verô Studio"
+            title="Instagram"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a
+            href="https://wa.me/5543988688816"
+            target="_top"
+            rel="noopener noreferrer"
+            aria-label="Conversar com a d’Verô Studio pelo WhatsApp"
+            title="WhatsApp"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.8a8.5 8.5 0 1 1 16.2-4Z" />
+              <path d="m8.2 7.5 1.6-.2 1 2.4-1.1 1.1a10 10 0 0 0 3.5 3.5l1.1-1.1 2.4 1-.2 1.6c-.2 1.2-1.5 1.7-2.5 1.3-3.5-1.2-6.4-4.1-7.6-7.6-.4-1 .1-2.3 1.3-2.5Z" />
+            </svg>
+          </a>
+        </div>
       </header>
     </div>
 
-    <main class="wrap">
-      <slot />
+    <main>
+      <div class="wrap">
+        <slot />
+      </div>
     </main>
 
-    <footer>
-      <a href="/blog" class="footer-logo">d’Verô Studio</a>
-      <div>Identidade visual · Branding · Rótulos e embalagens</div>
-      <div>© {new Date().getFullYear()} d’Verô Studio<br/><a href="mailto:dverostudio@gmail.com">dverostudio@gmail.com</a></div>
-    </footer>
+    <div class="wrap">
+      <footer class="footer">
+        <div>
+          <a class="logo" href="/">
+            <span class="brand-since-frame">
+              <img
+                class="brand-image brand-since-image"
+                src="/assets/images/dvero-since-2013.jpeg"
+                alt="d’Verô — Since 2013"
+                width="1170"
+                height="419"
+                decoding="async"
+              />
+            </span>
+          </a>
+          <p>Para marcas que se permitem florescer.</p>
+        </div>
+        <div>Identidade visual · Branding · Rótulos e embalagens</div>
+        <div>
+          © {new Date().getFullYear()} d’Verô Studio<br />
+          <a href="mailto:dverostudio@gmail.com">dverostudio@gmail.com</a>
+        </div>
+      </footer>
+      <div class="footer-credits">
+        <span>Site desenvolvido com carinho por Kundraani Studio</span>
+        <span>Design da arte do site por d’Verô Studio</span>
+      </div>
+    </div>
+
+    <script>
+      const menuBtn = document.getElementById('menuBtn');
+      const nav = document.getElementById('nav');
+      if (menuBtn && nav) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = nav.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+    </script>
   </body>
 </html>

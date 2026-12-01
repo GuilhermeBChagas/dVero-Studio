@@ -3,23 +3,38 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
 const posts = await getCollection('blog');
-const sorted = posts.sort((a, b) => b.data.valueOf() - a.data.valueOf());
+const sorted = posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
-<BaseLayout title="Blog · d’Verô Studio" description="Reflexões sobre identidade visual, branding e design para marcas com propósito.">
-  <section>
-    <span class="meta">Blog · d’Verô Studio</span>
-    <h1>Ideias para florescer.</h1>
-    <p>Reflexões sobre identidade visual, branding, rótulos e embalagens para marcas naturais e conscientes.</p>
+<BaseLayout
+  title="Blog · d’Verô Studio"
+  description="Reflexões sobre identidade visual, branding e embalagens para marcas com propósito."
+>
+  <div class="page-top">
+    <div class="eyebrow">BLOG · D’VERÔ STUDIO</div>
+    <h1>Ideias para<br />florescer.</h1>
+    <p>Reflexões sobre identidade visual, branding e embalagens para marcas com propósito.</p>
+  </div>
+
+  <section class="section">
+    <div class="section-head">ARTIGOS</div>
 
     {sorted.length > 0 ? (
       <div class="post-list">
         {sorted.map((post) => (
-          <article class="post-card">
-            <a href={`/blog/blog/${post.slug}/`}>
-              <h3>{post.data.title}</h3>
+          <article class={`post-card${post.data.image ? '' : ' no-image'}`}>
+            <div class="post-card-body">
+              <div class="post-meta">
+                <time datetime={post.data.date.toISOString()}>
+                  {post.data.date.toLocaleDateString('pt-BR')}
+                </time>
+                <span>·</span>
+                <span>{post.data.author}</span>
+              </div>
+              <a href={`/blog/${post.slug}/`}>
+                <h3>{post.data.title}</h3>
+              </a>
               <p>{post.data.description}</p>
-              <span class="date">{post.data.date.toLocaleDateString('pt-BR')}</span>
               {post.data.tags.length > 0 && (
                 <div class="tags">
                   {post.data.tags.map((tag) => (
@@ -27,12 +42,34 @@ const sorted = posts.sort((a, b) => b.data.valueOf() - a.data.valueOf());
                   ))}
                 </div>
               )}
-            </a>
+              <a class="underlined" href={`/blog/${post.slug}/`}>
+                Ler artigo
+                <svg
+                  class="minimal-arrow"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 19 19 5M5 5h14v14" />
+                </svg>
+              </a>
+            </div>
+
+            {post.data.image && (
+              <a href={`/blog/${post.slug}/`} class="post-card-thumb" aria-label={post.data.title}>
+                <img src={post.data.image} alt={post.data.title} loading="lazy" decoding="async" />
+              </a>
+            )}
           </article>
         ))}
       </div>
     ) : (
-      <p>Nenhum post publicado ainda.</p>
+      <p>Estamos preparando conteúdos sobre processos criativos, essência de marca e design. Volte em breve para acompanhar as publicações.</p>
     )}
   </section>
 </BaseLayout>

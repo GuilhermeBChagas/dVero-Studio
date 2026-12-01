@@ -13,4 +13,4 @@ Este é o primeiro post do nosso novo blog, construído com **Astro**.
 
 Aqui vamos compartilhar reflexões sobre processos criativos, essência de marca, design de rótulos e embalagens, e tudo o que envolve a construção de marcas naturais, ecológicas e conscientes.
 
-Se você tem uma marca que nasce da terra e quer se conectar com um futuro mais consciente, fique à vontade para explorar nossos conteúdos e entrar em contato pelo [briefing express](/briefing).
+Se você tem uma marca que nasce da terra e quer se conectar com um futuro mais consciente, fique à vontade para explorar nossos conteúdos e entrar em contato pelo [briefing express](/#briefing).

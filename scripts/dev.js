@@ -40,6 +40,8 @@ function resolveFile(requestUrl) {
     const blogPath = requestUrl === '/blog' ? '/index.html' : requestUrl.slice('/blog'.length);
     const filePath = path.join(ROOT, 'blog', 'dist', blogPath);
     if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) return filePath;
+    const dirIndexPath = path.join(filePath, 'index.html');
+    if (fs.existsSync(dirIndexPath) && fs.statSync(dirIndexPath).isFile()) return dirIndexPath;
     // Fallback para index.html (SPA / rotas do Astro)
     const indexPath = path.join(ROOT, 'blog', 'dist', 'index.html');
     if (fs.existsSync(indexPath)) return indexPath;
