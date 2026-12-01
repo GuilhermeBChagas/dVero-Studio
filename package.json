@@ -4,7 +4,7 @@
   "private": true,
   "description": "d'Verô Studio — Site institucional estático com blog em Astro",
   "scripts": {
-    "dev": "npx serve . -l 3000 --rewrites serve.json",
+    "dev": "node scripts/dev.js",
     "start": "npx serve . -l 3000",
     "blog:dev": "cd blog && npm run dev",
     "blog:build": "cd blog && npm run build",
