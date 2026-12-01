@@ -1,29 +1,40 @@
 {
-  "version": 2,
-  "routes": [
+  "headers": [
     {
-      "src": "/assets/images/(.*)",
-      "headers": {
-        "cache-control": "public, max-age=86400, immutable"
-      }
+      "source": "/assets/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, immutable"
+        }
+      ]
     },
     {
-      "src": "/(.*\\.(?:jpg|jpeg|png|webp|gif|avif))",
-      "headers": {
-        "cache-control": "public, max-age=86400"
-      }
+      "source": "/(.*)\\.(jpg|jpeg|png|webp|gif|avif)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/_astro/(.*)",
+      "destination": "/blog/dist/_astro/$1"
     },
     {
-      "src": "/blog$",
-      "dest": "/blog/dist/index.html"
+      "source": "/blog",
+      "destination": "/blog/dist/index.html"
     },
     {
-      "src": "/blog/(.*)",
-      "dest": "/blog/dist/$1"
+      "source": "/blog/(.*)",
+      "destination": "/blog/dist/$1"
     },
     {
-      "src": "/(.*)",
-      "dest": "/index.html"
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
