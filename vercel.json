@@ -1,4 +1,6 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "headers": [
     {
       "source": "/assets/images/(.*)",
@@ -17,32 +19,6 @@
           "value": "public, max-age=86400"
         }
       ]
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/_astro/:path*",
-      "destination": "/blog/dist/_astro/:path*"
-    },
-    {
-      "source": "/blog/_astro/:path*",
-      "destination": "/blog/dist/_astro/:path*"
-    },
-    {
-      "source": "/blog",
-      "destination": "/blog/dist/index.html"
-    },
-    {
-      "source": "/blog/",
-      "destination": "/blog/dist/index.html"
-    },
-    {
-      "source": "/blog/:slug",
-      "destination": "/blog/dist/:slug/index.html"
-    },
-    {
-      "source": "/blog/:slug/",
-      "destination": "/blog/dist/:slug/index.html"
     }
   ]
 }

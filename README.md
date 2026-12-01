@@ -55,10 +55,12 @@ vercel
 1. Faça push deste repositório para o GitHub
 2. Acesse https://vercel.com e clique em "Add New Project"
 3. Importe o repositório
-4. O Vercel detecta site estático na raiz e o blog em `blog/`
+4. O projeto configura o build para gerar o site e o blog em `dist/`
 5. Clique em "Deploy"
 
 O site ficará disponível em `https://dvero-studio.vercel.app` e o blog em `https://dvero-studio.vercel.app/blog`.
+
+Para validar o build localmente, execute `npm run build`. O comando gera a pasta `dist/` com o site principal e o blog pronto para deploy.
 
 ## Adicionar um novo post ao blog
 

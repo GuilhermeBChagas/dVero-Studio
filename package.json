@@ -5,6 +5,7 @@
   "private": true,
   "description": "d'Verô Studio — Site institucional estático com blog em Astro",
   "scripts": {
+    "build": "npm run blog:build && node scripts/build.js",
     "dev": "node scripts/dev.js",
     "start": "npx serve . -l 3000",
     "blog:dev": "cd blog && npm run dev",
