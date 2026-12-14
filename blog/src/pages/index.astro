@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBanner from '../components/CtaBanner.astro';
 import { getCollection } from 'astro:content';
+import { formatTag } from '../utils/formatTag';
 
 const posts = await getCollection('blog');
 const sorted = posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -10,15 +12,13 @@ const sorted = posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf(
   title="Blog · d’Verô Studio"
   description="Reflexões sobre identidade visual, branding e embalagens para marcas com propósito."
 >
-  <div class="page-top">
+  <header class="blog-hero">
     <div class="eyebrow">BLOG · D’VERÔ STUDIO</div>
-    <h1>Ideias para<br />florescer.</h1>
+    <h1>Ideias para florescer.</h1>
     <p>Reflexões sobre identidade visual, branding e embalagens para marcas com propósito.</p>
-  </div>
+  </header>
 
-  <section class="section">
-    <div class="section-head">ARTIGOS</div>
-
+  <section class="blog-list-section" aria-label="Artigos publicados">
     {sorted.length > 0 ? (
       <div class="post-list">
         {sorted.map((post) => (
@@ -28,35 +28,22 @@ const sorted = posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf(
                 <time datetime={post.data.date.toISOString()}>
                   {post.data.date.toLocaleDateString('pt-BR')}
                 </time>
-                <span>·</span>
+                <span aria-hidden="true">·</span>
                 <span>{post.data.author}</span>
               </div>
-              <a href={`/blog/${post.slug}/`}>
-                <h3>{post.data.title}</h3>
-              </a>
+              <h2>
+                <a href={`/blog/${post.slug}/`}>{post.data.title}</a>
+              </h2>
               <p>{post.data.description}</p>
               {post.data.tags.length > 0 && (
-                <div class="tags">
+                <div class="post-tags">
                   {post.data.tags.map((tag) => (
-                    <span class="tag">{tag}</span>
+                    <span class="post-tag">{formatTag(tag)}</span>
                   ))}
                 </div>
               )}
-              <a class="underlined" href={`/blog/${post.slug}/`}>
-                Ler artigo
-                <svg
-                  class="minimal-arrow"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5h14v14" />
-                </svg>
+              <a class="post-read-link" href={`/blog/${post.slug}/`}>
+                Ler artigo →
               </a>
             </div>
 
@@ -72,4 +59,6 @@ const sorted = posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf(
       <p>Estamos preparando conteúdos sobre processos criativos, essência de marca e design. Volte em breve para acompanhar as publicações.</p>
     )}
   </section>
+
+  <CtaBanner />
 </BaseLayout>

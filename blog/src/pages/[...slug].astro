@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBanner from '../components/CtaBanner.astro';
 import { getCollection } from 'astro:content';
+import { formatTag } from '../utils/formatTag';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -15,40 +17,45 @@ const { Content } = await post.render();
 ---
 
 <BaseLayout title={`${post.data.title} · d’Verô Studio`} description={post.data.description}>
-  <article>
-    <header class="article-header">
-      <a href="/blog/" class="back-link">← Voltar ao blog</a>
-      <div class="post-meta">
-        <time datetime={post.data.date.toISOString()}>
-          {post.data.date.toLocaleDateString('pt-BR')}
-        </time>
-        <span>·</span>
-        <span>{post.data.author}</span>
-      </div>
-      <h1>{post.data.title}</h1>
-      <p class="article-lead">{post.data.description}</p>
+  <article class="article-page">
+    <div class="article-shell">
+      <a href="/blog/" class="back-link">← Voltar para o blog</a>
 
-      {post.data.tags.length > 0 && (
-        <div class="tags" style="margin-bottom:0">
-          {post.data.tags.map((tag) => (
-            <span class="tag">{tag}</span>
-          ))}
+      <header class="article-header">
+        <div class="post-meta">
+          <time datetime={post.data.date.toISOString()}>
+            {post.data.date.toLocaleDateString('pt-BR')}
+          </time>
+          <span aria-hidden="true">·</span>
+          <span>{post.data.author}</span>
         </div>
-      )}
+        <h1>{post.data.title}</h1>
+        <p class="article-lead">{post.data.description}</p>
 
-      {post.data.image && (
-        <img
-          src={post.data.image}
-          alt={post.data.title}
-          class="featured-image"
-          loading="eager"
-          decoding="async"
-        />
-      )}
-    </header>
+        {post.data.tags.length > 0 && (
+          <div class="post-tags" style="margin-bottom: 0;">
+            {post.data.tags.map((tag) => (
+              <span class="post-tag">{formatTag(tag)}</span>
+            ))}
+          </div>
+        )}
 
-    <div class="article-content">
-      <Content />
+        {post.data.image && (
+          <img
+            src={post.data.image}
+            alt={post.data.title}
+            class="featured-image"
+            loading="eager"
+            decoding="async"
+          />
+        )}
+      </header>
+
+      <div class="article-prose">
+        <Content />
+      </div>
     </div>
   </article>
+
+  <CtaBanner />
 </BaseLayout>

@@ -915,6 +915,7 @@ html body .section-head {
   align-items: center;
 }
 
+html body .page .final-cta-card .final-cta-eyebrow,
 .final-cta-eyebrow {
   font-family: var(--font-body) !important;
   font-size: 12px !important;
@@ -925,6 +926,7 @@ html body .section-head {
   margin-bottom: 14px;
 }
 
+html body .page .final-cta-card h2:not(#brand-type-exception),
 .final-cta-card h2 {
   font-family: var(--font-display) !important;
   font-size: clamp(32px, 4vw, 48px) !important;
@@ -935,11 +937,12 @@ html body .section-head {
   max-width: 22ch;
 }
 
+html body .page .final-cta-card p,
 .final-cta-card p {
   font-family: var(--font-body) !important;
   font-size: 16px !important;
   line-height: 1.6 !important;
-  color: rgba(247, 245, 240, 0.86) !important;
+  color: rgba(247, 245, 240, 0.88) !important;
   margin: 0 0 28px !important;
   max-width: 52ch;
 }
@@ -1287,10 +1290,490 @@ html body .section-head {
 
 @media (prefers-reduced-motion: reduce) {
   .portfolio-home-photo img,
+  .portfolio-page-photo img,
   .service-chevron,
   .btn-primary-solid,
   .btn-secondary-outline {
     transition: none !important;
+  }
+}
+
+/* =========================================================
+   PÁGINAS INTERNAS COMPARTILHADAS (PORTFÓLIO, CONSULTORIA, SOBRE)
+   ========================================================= */
+.inner-page-hero {
+  padding: 48px 0 32px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.inner-page-hero .eyebrow {
+  margin-bottom: 12px;
+}
+
+.inner-page-hero h1 {
+  font-family: var(--font-display) !important;
+  font-size: clamp(38px, 4.4vw, 58px) !important;
+  font-weight: 600 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--color-primary) !important;
+  margin: 0 0 14px !important;
+  max-width: 18ch;
+}
+
+.inner-page-hero p {
+  font-family: var(--font-body) !important;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+  color: var(--text-secondary) !important;
+  margin: 0 !important;
+  max-width: 62ch;
+}
+
+/* 4.1 PORTFÓLIO */
+.portfolio-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.portfolio-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-body) !important;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--color-primary);
+  background: var(--bg-subtle);
+}
+
+.filter-pill[aria-pressed="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--bg-base);
+}
+
+.portfolio-page-section {
+  padding: 40px 0 48px;
+}
+
+.portfolio-page-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.portfolio-page-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.portfolio-page-card[hidden] {
+  display: none !important;
+}
+
+.portfolio-page-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--skeleton-bg);
+}
+
+.portfolio-page-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.35s ease;
+}
+
+.portfolio-page-card:hover .portfolio-page-photo img {
+  transform: scale(1.03);
+}
+
+.portfolio-page-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.portfolio-page-meta h3 {
+  font-family: var(--font-display) !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  color: var(--color-primary) !important;
+  margin: 0 !important;
+}
+
+.portfolio-page-meta small {
+  font-family: var(--font-body) !important;
+  font-size: 12px !important;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 4.2 CONSULTORIA (#agendamento) */
+.consultoria-section {
+  padding: 48px 0 64px;
+}
+
+.consultoria-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.consultoria-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.consultoria-card .card-num {
+  font-family: var(--font-body) !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--color-terracotta);
+}
+
+.consultoria-card h2,
+.consultoria-card h3 {
+  font-family: var(--font-display) !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  color: var(--color-primary) !important;
+  margin: 0 !important;
+}
+
+.consultoria-card p {
+  font-family: var(--font-body) !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+  color: var(--text-secondary) !important;
+  margin: 0 !important;
+}
+
+.calendar-heading {
+  font-family: var(--font-display) !important;
+  font-size: clamp(28px, 3vw, 38px) !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  color: var(--color-primary) !important;
+  margin: 0 0 18px !important;
+}
+
+.calendar-frame-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.calendar-frame-box iframe {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 700px;
+  border: 0;
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+
+.calendar-fallback {
+  margin: 14px 0 0 !important;
+  font-size: 14px !important;
+  color: var(--text-secondary) !important;
+}
+
+.calendar-fallback a {
+  color: var(--color-primary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-primary);
+}
+
+/* 4.3 SOBRE (#sobre) */
+.sobre-hero {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sobre-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.sobre-portrait {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--skeleton-bg);
+  aspect-ratio: 4 / 5;
+}
+
+.sobre-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+}
+
+.sobre-bio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.sobre-bio h1 {
+  font-family: var(--font-display) !important;
+  font-size: clamp(36px, 4vw, 52px) !important;
+  font-weight: 600 !important;
+  line-height: 1.08 !important;
+  color: var(--color-primary) !important;
+  margin: 0 !important;
+  max-width: 16ch;
+}
+
+.sobre-bio p {
+  font-family: var(--font-body) !important;
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+  color: var(--text-secondary) !important;
+  margin: 0 !important;
+  max-width: 62ch;
+}
+
+.sobre-block {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sobre-block-header {
+  margin-bottom: 28px;
+}
+
+.sobre-block-header .eyebrow {
+  margin-bottom: 8px;
+}
+
+.sobre-block-header h2 {
+  font-family: var(--font-display) !important;
+  font-size: clamp(30px, 3.4vw, 42px) !important;
+  font-weight: 600 !important;
+  line-height: 1.12 !important;
+  color: var(--color-primary) !important;
+  margin: 0 !important;
+}
+
+.filosofia-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.filosofia-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filosofia-card .card-num {
+  font-family: var(--font-body) !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--color-terracotta);
+}
+
+.filosofia-card h3 {
+  font-family: var(--font-display) !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  color: var(--color-primary) !important;
+  margin: 0 !important;
+}
+
+.filosofia-card p {
+  font-family: var(--font-body) !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+  color: var(--text-secondary) !important;
+  margin: 0 !important;
+  max-width: 62ch;
+}
+
+.regeneracao-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.regeneracao-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.regeneracao-photo {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--skeleton-bg);
+}
+
+.regeneracao-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.regeneracao-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.regeneracao-body h3 {
+  font-family: var(--font-display) !important;
+  font-size: 26px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  color: var(--color-primary) !important;
+  margin: 0 !important;
+}
+
+.regeneracao-body p {
+  font-family: var(--font-body) !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+  color: var(--text-secondary) !important;
+  margin: 0 !important;
+  max-width: 62ch;
+}
+
+.regeneracao-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+  margin-top: auto;
+  font-family: var(--font-body) !important;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+  border-bottom: 1px solid var(--color-primary);
+}
+
+.regeneracao-link:hover {
+  color: var(--color-terracotta);
+  border-bottom-color: var(--color-terracotta);
+}
+
+@media (max-width: 900px) {
+  .portfolio-page-grid,
+  .consultoria-cards,
+  .filosofia-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sobre-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .sobre-portrait {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 760px) {
+  .inner-page-hero {
+    padding: 32px 0 24px;
+  }
+  .filter-pill {
+    min-height: 48px;
+  }
+  .portfolio-page-section {
+    padding: 28px 0 36px;
+  }
+  .portfolio-page-grid,
+  .consultoria-cards,
+  .filosofia-grid,
+  .regeneracao-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .consultoria-section {
+    padding: 32px 0 48px;
+  }
+  .consultoria-cards {
+    margin-bottom: 32px;
+  }
+  .calendar-frame-box {
+    padding: 10px;
+  }
+  .calendar-frame-box iframe {
+    height: 640px;
+  }
+  .sobre-hero {
+    padding: 32px 0;
+  }
+  .sobre-block {
+    padding: 40px 0;
   }
 }
 </style>
@@ -1306,6 +1789,7 @@ html body .section-head {
       <a data-go="portfolio" href="#portfolio">Portfólio</a>
       <a data-go="agendamento" href="#agendamento">Consultoria</a>
       <a data-go="sobre" href="#sobre">Sobre</a>
+      <a href="/blog/">Blog</a>
     </nav>
     <div class="header-actions">
       <a class="btn-header-cta" data-go="briefing" href="#briefing">Orçamento</a>
@@ -1486,11 +1970,158 @@ html body .section-head {
     </div>
   </section>
 </section>
-<section class="page" id="portfolio"><div class="wrap"><div class="page-top"><div class="eyebrow">01 · PORTFÓLIO</div><h1>Projetos que<br/>florescem.</h1><p>Uma seleção de projetos que conecta identidade, conceito e aplicação.</p></div><section class="section"><div class="project-grid" id="allProjects"></div></section><div class="cta-line"><p class="desc">Seu projeto pode ser o próximo.</p><a class="underlined" data-go="briefing" href="#briefing">Briefing Express <span class="arrow"><svg class="minimal-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></div></div></section>
+<section class="page" id="portfolio">
+  <div class="dvero-container">
+    <header class="inner-page-hero">
+      <div class="eyebrow">01 · PORTFÓLIO</div>
+      <h1>Projetos que florescem.</h1>
+      <p>Uma seleção de projetos que conecta identidade, conceito e aplicação para marcas naturais e sustentáveis.</p>
+      <div class="portfolio-filter-bar" role="group" aria-label="Filtrar projetos por categoria">
+        <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">Todos</button>
+        <button type="button" class="filter-pill" data-filter="identidade" aria-pressed="false">Identidade Visual</button>
+        <button type="button" class="filter-pill" data-filter="rotulos" aria-pressed="false">Rótulos &amp; Embalagens</button>
+        <button type="button" class="filter-pill" data-filter="cosmetica" aria-pressed="false">Cosmética Natural</button>
+      </div>
+    </header>
+    <section class="portfolio-page-section" aria-label="Galeria de projetos">
+      <div class="portfolio-page-grid" id="allProjects"></div>
+    </section>
+    <section class="final-cta-section" aria-labelledby="portfolio-cta-heading">
+      <div class="final-cta-card">
+        <span class="final-cta-eyebrow">VAMOS CONVERSAR?</span>
+        <h2 id="portfolio-cta-heading">Sua próxima fase merece uma identidade à altura.</h2>
+        <p>Conte sua história. Tudo pode começar com um briefing rápido ou uma conversa gratuita de 30 minutos.</p>
+        <div class="final-cta-actions">
+          <a class="btn-inverted-solid" data-go="briefing" href="#briefing">Quero florescer com a d'Verô</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
 <section class="page" id="proposta"><div class="wrap"><div class="page-top"><div class="eyebrow">PACOTES · SERVIÇOS E INVESTIMENTO</div><h1>Vamos dar forma<br/>à sua marca.</h1><p>Serviços pensados para diferentes etapas do seu negócio. O escopo definitivo, prazos e condições são apresentados em proposta personalizada.</p></div><section class="section"><div class="section-head">IDENTIDADE VISUAL &amp; BRANDING</div><h2>Um caminho para <span style="color:#859487">florescer.</span></h2><div class="price-grid"><div class="price-card"><div><span class="tag">01 · ESSENCIAL</span><h3>Semear</h3><p>O primeiro passo para uma marca com presença.</p><ul style="padding-left:19px;line-height:1.75;margin:16px 0 0;font-size:14px"><li>Logotipo principal</li><li>Paleta de cores e tipografia</li><li>Guia essencial de uso</li></ul></div><div class="value">R$ 1.390</div><a class="underlined" href="#briefing">Briefing Express</a></div><div class="price-card"><div><span class="tag">02 · INTERMEDIÁRIO</span><h3>Enraizar</h3><p>Uma identidade consistente para criar conexões.</p><ul style="padding-left:19px;line-height:1.75;margin:16px 0 0;font-size:14px"><li>Versões complementares do logotipo</li><li>Elementos gráficos de apoio</li><li>Aplicações básicas da identidade</li></ul></div><div class="value">R$ 1.890</div><a class="underlined" href="#briefing">Briefing Express</a></div><div class="price-card"><div><span class="tag">03 · COMPLETO</span><h3>Florescer</h3><p>Um sistema visual completo para expandir sua marca.</p><ul style="padding-left:19px;line-height:1.75;margin:16px 0 0;font-size:14px"><li>Direção criativa aprofundada</li><li>Elementos gráficos exclusivos</li><li>Aplicações em materiais da marca</li><li>Brandbook com orientações de uso</li></ul></div><div class="value">R$ 2.900</div><a class="underlined" href="#briefing">Briefing Express</a></div><div class="price-card"><div><span class="tag">04 · SUPER PLUS</span><h3>Iluminar</h3><p>Nome, estratégia, identidade e rótulos para crescer com propósito.</p><ul style="padding-left:19px;line-height:1.75;margin:16px 0 0;font-size:14px"><li>Naming</li><li>Estratégia e posicionamento</li><li>Propósito, personalidade, arquétipo e tom de voz</li><li>Design de rótulos conforme proposta</li></ul></div><div class="value">R$ 5.900</div><a class="underlined" href="#briefing">Briefing Express</a></div></div><p class="fine" style="margin-top:20px">Escopo, prazos e condições são confirmados na proposta.</p></section><section class="section"><div class="section-head">RÓTULOS E EMBALAGENS</div><h2>Design para cada <span style="color:#859487">produto.</span></h2><div class="split"><div class="offer"><h3>1 · Minimalista</h3><p>1 rótulo com design limpo, elegante e essencial.</p><div class="value">R$ 390</div></div><div class="offer"><h3>2 · Completo e avançado</h3><p>1 rótulo com direção de arte elaborada, elementos gráficos exclusivos e maior complexidade visual.</p><div class="value">R$ 690</div></div><div class="offer"><h3>3 · Linha essencial</h3><p>3 rótulos básicos e minimalistas para sua marca.</p><div class="value">R$ 890</div></div></div><p class="fine" style="margin-top:23px">Projetos de rótulos com maior quantidade ou complexidade: sob consulta.</p></section><section class="section"><div class="section-head">CONSULTORIA CRIATIVA E ESTRATÉGICA</div><h2>Clareza para o próximo passo.</h2><p class="desc">Análise de marca, direção criativa e orientação estratégica.</p><div class="value">1 hora · R$ 250 a R$ 590</div><p class="fine">Investimento definido conforme o propósito da sessão.</p></section><section class="section"><div class="section-head">PROCESSO CRIATIVO</div><div class="service-list"><div class="row"><span class="num">01</span><h3>Escutar e conhecer</h3><p>Conversamos sobre sua marca, seu público e o que você deseja comunicar. O briefing reúne as informações que orientam o projeto.</p></div><div class="row"><span class="num">02</span><h3>Encontrar a direção</h3><p>Reunimos referências e definimos o caminho visual. No processo, aprofundamos também estratégia, posicionamento e personalidade.</p></div><div class="row"><span class="num">03</span><h3>Criar e dar forma</h3><p>Desenvolvemos logotipo, cores, tipografia e os elementos previstos no pacote escolhido, com atenção à coerência da marca.</p></div><div class="row"><span class="num">04</span><h3>Apresentar e refinar</h3><p>Apresentamos o conceito e suas aplicações. Os ajustes seguem o escopo e as condições combinadas na proposta.</p></div><div class="row"><span class="num">05</span><h3>Entregar e florescer</h3><p>Você recebe os arquivos finais em JPEG, PNG e PDF, com o guia de uso correspondente ao pacote e as entregas acordadas.</p></div></div></section><section class="section"><h2>Seu projeto começa <span style="color:#859487">aqui.</span></h2><div class="contact-links"><a data-go="briefing" href="#briefing">Briefing Express <span><svg class="minimal-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a data-go="agendamento" href="#agendamento">Agendar consultoria <span><svg class="minimal-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></div></section></div></section>
 <section class="page" id="briefing"><div class="wrap"><div class="page-top"><div class="eyebrow">BRIEFING EXPRESS</div><h1>Briefing Express.</h1><p>Conte sobre sua marca, seu momento e o que deseja criar. Suas respostas nos ajudam a preparar uma proposta personalizada.</p></div><section class="section"><div class="panel"><div><h3>Conte sobre seu projeto.</h3><p class="desc" style="font-size:17px">Preencha as informações abaixo. Após a análise do briefing, alinhamos o escopo e enviamos a proposta oficial.</p><form class="form" id="quoteForm"><label>Seu nome<input name="nome" placeholder="Como podemos chamar você?" required=""/></label><label>Nome da marca<input name="marca" placeholder="Nome da empresa ou projeto" required=""/></label><label>E-mail<input name="email" placeholder="voce@exemplo.com" required="" type="email"/></label><label>WhatsApp<input name="whats" placeholder="(00) 00000-0000" type="tel"/></label><label>Serviço<select id="service" name="servico" required=""><option value="Semear|1390">Semear · R$ 1.390</option><option value="Enraizar|1890">Enraizar · R$ 1.890</option><option value="Florescer|2900">Florescer · R$ 2.900</option><option value="Iluminar|5900">Iluminar · R$ 5.900</option><option value="Rótulo minimalista|390">Rótulo minimalista · R$ 390</option><option value="Linha essencial (3 rótulos)|890">Linha essencial · 3 rótulos · R$ 890</option><option value="Projeto personalizado|0">Projeto personalizado · sob consulta</option><option value="Rótulo completo e avançado|690">Rótulo completo e avançado · R$ 690</option><option value="Consultoria criativa|0">Consultoria criativa · R$ 250 a R$ 590</option><option value="Site ou ferramenta digital|0">Site ou ferramenta digital · sob consulta</option></select></label><fieldset><legend>Marca e direção</legend><label>Momento da marca<select name="fase"><option>Estou começando</option><option>Marca já ativa</option><option>Reposicionamento</option></select></label><label>O que sua marca oferece?<textarea name="oferta" required></textarea></label><label>Público que deseja alcançar<textarea name="publico" required></textarea></label><label>Propósito e valores<textarea name="proposito"></textarea></label><label>Personalidade e diferenciais<textarea name="personalidade"></textarea></label><label>Referências visuais e links<textarea name="referencias" placeholder="Sites, perfis ou projetos que inspiram você"></textarea></label></fieldset><fieldset><legend>Escopo e planejamento</legend><label>Materiais e entregas que precisa<textarea name="entregas" required></textarea></label><div id="labelQuestions"><label>Produtos, quantidade e dimensões dos rótulos<textarea name="produtos"></textarea></label></div><label>Prazo desejado<input name="prazo" placeholder="Data ou período pretendido"/></label><label>Investimento previsto<select name="investimento"><option>Prefiro receber orientação</option><option>Até R$ 1.000</option><option>R$ 1.000 a R$ 2.000</option><option>R$ 2.000 a R$ 3.000</option><option>R$ 3.000 a R$ 6.000</option><option>Acima de R$ 6.000</option></select></label></fieldset><label>Informações adicionais<textarea name="descricao" placeholder="O que você precisa criar? Em qual fase está sua marca?"></textarea></label><button class="button" type="submit">Revisar meu briefing <span><svg class="minimal-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></button></form></div><div><div class="eyebrow" style="margin-bottom:25px">REVISÃO DO BRIEFING</div><div class="result" id="quoteResult">Preencha o formulário para visualizar o resumo da sua solicitação.</div><div class="calendar-actions" style="margin-top:20px"><button class="button secondary" disabled="" id="copyQuote" type="button">Copiar resumo <span><svg class="minimal-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></button><a class="button" href="mailto:dverostudio@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20or%C3%A7amento" id="sendQuote">Enviar briefing por e-mail <span><svg class="minimal-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></div><p class="fine">O botão de e-mail abre o aplicativo de e-mail configurado no dispositivo. Nenhum dado é salvo ou enviado automaticamente pelo site.</p></div></div></section></div></section>
-<section class="page" id="agendamento"><div class="wrap"><div class="page-top"><div class="eyebrow">CONSULTORIA CRIATIVA E ESTRATÉGICA</div><h1>Uma conversa.<br/>Novos caminhos.</h1><p>Orientação para sua marca, seu posicionamento e suas decisões de design.</p></div><section class="section"><h2>Agendar consultoria.</h2><p class="desc">A consultoria é um espaço para analisar sua marca e encontrar uma direção criativa. Escopo, duração e investimento são alinhados antes da contratação.</p><div id="calendarMount"><p class="desc">Escolha abaixo uma data e um horário disponível para agendar sua consultoria.</p><iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ13x3D0p1usOBzFSC6e4WrwiGeDpwa2U-U1ulY-k8Lbrc7K-xMwCMNuVkMMZAtvTEoiixm0Yrob?gv=true" title="Agendar consultoria com d’Verô Studio no Google Agenda" width="100%" height="720" loading="lazy" style="border:0"></iframe><p class="fine">Se a agenda não abrir aqui, <a class="underlined" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ13x3D0p1usOBzFSC6e4WrwiGeDpwa2U-U1ulY-k8Lbrc7K-xMwCMNuVkMMZAtvTEoiixm0Yrob?gv=true" target="_blank" rel="noopener">abra o agendamento no Google Agenda</a>.</p></div></section></div></section>
-<section class="page" id="blog"><div class="wrap"><div class="page-top"><div class="eyebrow">BLOG · D’VERÔ STUDIO</div><h1>Ideias para<br/>florescer.</h1><p>Reflexões sobre identidade visual, branding e embalagens para marcas com propósito.</p></div><section class="section"><div class="section-head">EM BREVE</div><h2>Um espaço para compartilhar.</h2><p class="desc">Estamos preparando conteúdos sobre processos criativos, essência de marca e design. Volte em breve para acompanhar as publicações.</p><a class="underlined" href="https://www.instagram.com/dverostudio/" target="_blank" rel="noopener">Acompanhar no Instagram</a></section></div></section><section class="page" id="sobre"><div class="wrap about-manual"><header class="page-top"><div class="eyebrow">d’VERÔ STUDIO · Since 2013</div><div class="section-head">ESSÊNCIA</div><h1>Marcas que nascem da terra vermelha.</h1><p>Toda marca tem uma origem. A da d’Verô Studio começa na terra vermelha do interior do Paraná, onde raízes profundas sustentam histórias, memórias e sonhos.</p></header><nav class="about-contents" aria-label="Nesta página"><span>Nesta página</span><button type="button" data-about-scroll="about-quem">Quem conduz</button><button type="button" data-about-scroll="about-filosofia">Filosofia</button><button type="button" data-about-scroll="about-compromisso">Compromisso</button><button type="button" data-about-scroll="about-projetos">Projetos</button><button type="button" data-about-scroll="about-proposito">Propósito</button><button type="button" data-about-scroll="about-essencia">Essência</button></nav><section class="about-chapter" id="about-quem" aria-label="Quem conduz"><div class="section-head">Quem conduz</div><div class="about-founder"><figure><img src="assets/images/veronica-sobre.jpeg" alt="Verônica Liriel, criadora da d’Verô Studio" loading="lazy"/></figure><div class="about-prose"><p>Natural de Arapongas, Verônica Liriel cresceu em uma região onde a terra não apenas colore a paisagem, mas também marca os caminhos e a identidade de seu povo. Uma terra que deu origem à expressão carinhosa Pés Vermelhos, símbolo de pertencimento, trabalho e conexão com as próprias raízes.</p><p>É desse chão fértil, marcado pela força da natureza, que a d’Verô Studio carrega sua inspiração: criar marcas que reconheçam suas origens, respeitem sua essência e encontrem espaço para florescer.</p></div></div><div class="about-story"><h2>Artista visual, designer e estrategista de marcas.</h2><div class="about-prose"><p>Formada em Artes Visuais, com bacharelado e pós-graduação em Poéticas da Contemporaneidade pela Universidade Estadual de Londrina (UEL), Verônica encontrou na arte uma forma de sentir o mundo e, no design, uma maneira de transformá-lo.</p><p>Sua trajetória é construída entre a sensibilidade artística, a liberdade criativa e o desejo de dar forma a histórias verdadeiras.</p><p>Durante a pandemia, seu olhar ganhou novos horizontes. Percebeu que a criação poderia ultrapassar os limites da estética e se tornar também um gesto de cuidado com a vida e com a natureza.</p><p>Foi então que direcionou seu trabalho para marcas naturais, ecológicas e de bem-estar, aproximando-se de negócios que compartilham uma visão mais consciente sobre o consumo e o futuro do planeta.</p><p>Para Verônica, uma marca não deve existir apenas para vender. Ela precisa reconhecer sua origem, compreender seus valores e descobrir qual transformação deseja cultivar no mundo.</p><p>À frente da d’Verô Studio, une arte, identidade visual, branding e consultoria estratégica para desenvolver marcas autênticas, sensíveis e conectadas ao seu propósito.</p></div></div></section><section class="about-chapter" id="about-filosofia" aria-label="Filosofia"><div class="about-chapter-heading"><div class="section-head">NOSSA FILOSOFIA</div><h2>Design com essência. Estratégia com propósito.</h2></div><div class="about-prose"><p>Na d’Verô Studio, acredita-se que o design vai além daquilo que os olhos podem alcançar.</p><p>Cada projeto começa com a escuta, com o reconhecimento das histórias e com a compreensão do que torna cada marca verdadeiramente única.</p><p>A criação nasce de dentro para fora, respeitando suas raízes e transformando valores em uma linguagem visual própria.</p><p>Mais do que acompanhar tendências, o estúdio busca desenvolver identidades que permaneçam relevantes ao longo do tempo.</p><p>Sua filosofia é sustentada por três fundamentos:</p></div></section><div class="about-principles" aria-label="Três fundamentos da nossa filosofia"><article><div class="section-head">01 — SOLUÇÕES CRIATIVAS</div><h3>Criar com intenção.</h3><p>Compreender as necessidades e a singularidade de cada marca para desenvolver soluções autênticas, inteligentes e estratégicas.</p><p>Questionar o convencional, explorar possibilidades e encontrar novos caminhos para transformar ideias em experiências significativas.</p></article><article><div class="section-head">02 — ALMA E ESSÊNCIA</div><h3>Criar com verdade.</h3><p>Revelar aquilo que torna cada marca única, respeitando suas histórias, seus valores e sua conexão com o mundo.</p><p>Um design que nasce da essência, desperta sentimentos e constrói relações verdadeiras entre marcas, pessoas e natureza.</p></article><article><div class="section-head">03 — ATEMPORALIDADE</div><h3>Criar para permanecer.</h3><p>Desenvolver identidades que atravessem tendências passageiras e preservem sua beleza, personalidade e significado ao longo dos anos.</p><p>Porque aquilo que nasce de uma essência verdadeira não precisa seguir o tempo: encontra sua própria maneira de permanecer.</p></article></div><section class="about-chapter" id="about-compromisso" aria-label="Compromisso"><div class="about-chapter-heading"><div class="section-head">NOSSO COMPROMISSO</div><h2>Criar também é uma forma de cuidar.</h2></div><div class="about-prose"><p>O compromisso da d’Verô Studio não termina quando uma identidade visual ganha forma.</p><p>Existe um olhar atento para tudo aquilo que envolve sua materialização: a escolha dos materiais, os processos de produção, as embalagens, a impressão e as possibilidades de descarte.</p><p>A proposta é incentivar soluções mais conscientes, reduzir desperdícios sempre que possível e explorar alternativas que contribuam para uma relação mais responsável entre produtos, pessoas e meio ambiente.</p><p>Afinal, a beleza de uma marca também pode estar nas escolhas que ela faz antes mesmo de chegar às mãos de alguém.</p><p>O estúdio acredita em um design capaz de unir estética, funcionalidade e responsabilidade ambiental, sem perder a singularidade de cada projeto.</p></div></section><section class="about-chapter" id="about-projetos" aria-label="Projetos"><div class="about-chapter-heading"><div class="section-head">PROJETOS COM PROPÓSITO</div><h2>Da criação à regeneração.</h2></div><div class="about-prose"><p>Do desejo de ampliar o significado de seu trabalho, Verônica deu vida a duas iniciativas distintas, conectadas pelo mesmo compromisso com a natureza.</p></div><div class="purpose-projects"><article><div class="section-head">PÓ DE VENTO — REGENERAÇÃO DAS MATAS</div><h3>Pó de Vento</h3><p>Um projeto dedicado à regeneração das matas, ao plantio de árvores e flores e ao cuidado com a biodiversidade.</p><p>Representa o desejo de devolver à terra parte daquilo que ela oferece, cultivando novos ciclos de vida.</p><p>Porque toda floresta começa com a possibilidade de uma semente.</p><a class="underlined" href="#po-de-vento" data-go="po-de-vento">Conheça o projeto</a></article><article><div class="section-head">ÁGUA AZUL — PROTEÇÃO DAS ÁGUAS</div><h3>Água Azul</h3><p>Uma iniciativa voltada à preservação e ao cuidado com nascentes e rios, reconhecendo a água como fonte essencial para o equilíbrio da vida.</p><p>Seu propósito é contribuir para a proteção dos caminhos por onde a natureza continua a florescer.</p><p>Porque cuidar das águas é também cuidar de tudo aquilo que delas nasce.</p></article></div><div class="about-prose"><p>Por meio dessas iniciativas, Verônica destina parte dos recursos provenientes de seu trabalho para apoiar ações de preservação e regeneração ambiental.</p><p>São projetos independentes, mas unidos pela mesma essência: transformar o cuidado com a natureza em uma atitude que ultrapassa o discurso e encontra espaço na prática.</p></div></section><section class="about-chapter" id="about-proposito" aria-label="Propósito"><div class="about-chapter-heading"><div class="section-head">NOSSO PROPÓSITO</div><h2>Florescer sem esquecer as raízes.</h2></div><div class="about-prose"><p>A d’Verô Studio nasceu da arte, encontrou sua linguagem no design e ampliou seu propósito no cuidado com o planeta.</p><p>Seu desejo é contribuir para um mercado onde marcas sejam mais conscientes de suas escolhas, produtos sejam pensados com responsabilidade e o consumo encontre novos significados.</p><p>Um lugar onde a criatividade não seja apenas uma ferramenta para vender, mas também uma oportunidade de imaginar caminhos mais respeitosos com a vida.</p><p>E onde cada projeto possa deixar algo positivo para além de sua existência.</p><p>Porque uma marca verdadeiramente bela não é apenas aquela que encanta os olhos, mas aquela que permanece fiel à sua origem, à sua essência e ao que acredita.</p><p>A d’Verô Studio acredita que criar é semear possibilidades, cultivar conexões e permitir que histórias verdadeiras floresçam.</p></div></section><section class="about-chapter about-signature" id="about-essencia" aria-label="Essência"><div class="section-head">ESSÊNCIA DA MARCA</div><h2>Natureza · Origem · Verdade<br/>Alma · Propósito · Regeneração</h2><p><strong>Verônica Liriel</strong><br/>Criadora da d’Verô e Estrategista Criativa</p><p>d’Verô Studio — Since 2013<br/>Para marcas que se permitem florescer.</p><a class="underlined" href="mailto:dverostudio@gmail.com">dverostudio@gmail.com</a></section></div></section><section class="page" id="projetos-com-proposito"><div class="wrap about-manual"><header class="page-top"><div class="eyebrow">PROJETOS COM PROPÓSITO</div><h1>Da criação à regeneração.</h1><p>Do desejo de ampliar o significado de seu trabalho, Verônica deu vida a duas iniciativas distintas, conectadas pelo mesmo compromisso com a natureza.</p></header><section class="about-chapter"><div class="purpose-projects"><article><div class="section-head">PÓ DE VENTO — REGENERAÇÃO DAS MATAS</div><h3>Pó de Vento</h3><p>Um projeto dedicado à regeneração das matas, ao plantio de árvores e flores e ao cuidado com a biodiversidade.</p><p>Representa o desejo de devolver à terra parte daquilo que ela oferece, cultivando novos ciclos de vida.</p><p>Porque toda floresta começa com a possibilidade de uma semente.</p><a class="underlined" href="#po-de-vento" data-go="po-de-vento">Conheça o projeto</a></article><article><div class="section-head">ÁGUA AZUL — PROTEÇÃO DAS ÁGUAS</div><h3>Água Azul</h3><p>Uma iniciativa voltada à preservação e ao cuidado com nascentes e rios, reconhecendo a água como fonte essencial para o equilíbrio da vida.</p><p>Seu propósito é contribuir para a proteção dos caminhos por onde a natureza continua a florescer.</p><p>Porque cuidar das águas é também cuidar de tudo aquilo que delas nasce.</p></article></div><div class="about-prose"><p>Por meio dessas iniciativas, Verônica destina parte dos recursos provenientes de seu trabalho para apoiar ações de preservação e regeneração ambiental.</p><p>São projetos independentes, mas unidos pela mesma essência: transformar o cuidado com a natureza em uma atitude que ultrapassa o discurso e encontra espaço na prática.</p></div></section></div></section><section class="page" id="contato"><div class="wrap"><div class="page-top"><div class="eyebrow">CONTATO</div><h1>Vamos conversar?</h1><p>Escolha o caminho que combina com o seu momento.</p></div><div class="section split"><article><h3>Quero uma proposta</h3><p>Conte sobre seu projeto para receber um orçamento personalizado.</p><a class="underlined" href="#briefing">Preencher Briefing Express</a></article><article><h3>Quero orientação</h3><p>Conheça a consultoria criativa e estratégica para sua marca.</p><a class="underlined" href="#agendamento">Agendar consultoria</a></article></div><p><a href="mailto:dverostudio@gmail.com">dverostudio@gmail.com</a> · <a href="https://www.instagram.com/dverostudio/" target="_blank" rel="noopener">Instagram</a></p></div></section><section class="page" id="po-de-vento"><div class="wrap"><div class="page-top"><img class="po-project-logo" src="assets/images/po-de-vento-logo.jpg" alt="Pó de Vento por Liriel Verônica" width="1003" height="1536" decoding="async"/><div class="eyebrow">PÓ DE VENTO · PLANTIO E REGENERAÇÃO</div><h1>Sua marca cresce.<br/><span style="color:#777">A terra floresce junto.</span></h1><p>O projeto que você cria com a d’Verô deixa uma semente no futuro. Parte de cada trabalho apoia o plantio de árvores e flores, ao lado de quem cuida da terra.</p></div><section class="section"><div class="section-head">DESIGN COM PROPÓSITO</div><h2>Ideias que <span style="color:#777">criam raízes.</span></h2><p class="desc">O Pó de Vento conecta criação, natureza e regeneração. O compromisso simbolizado pelo Amor à Terra se transforma em apoio ao plantio, ao cuidado contínuo e à recuperação das matas.</p><div class="nature-gallery po-project-gallery" id="po-project-gallery"><figure><img src="assets/images/po-registro-mudas.jpg" alt="Mudas para o plantio — Pó de Vento" loading="lazy" decoding="async" width="1080" height="1080"/><figcaption>01 · Mudas para o plantio</figcaption></figure><figure><img src="assets/images/po-registro-manejo.jpg" alt="Manejo da agrofloresta — Pó de Vento" loading="lazy" decoding="async" width="1080" height="1080"/><figcaption>02 · Manejo da agrofloresta</figcaption></figure><figure><img src="assets/images/po-registro-diversidade.jpg" alt="Diversidade de espécies — Pó de Vento" loading="lazy" decoding="async" width="1080" height="1080"/><figcaption>03 · Diversidade de espécies</figcaption></figure><figure><img src="assets/images/po-registro-mata.jpg" alt="Cuidado com a mata — Pó de Vento" loading="lazy" decoding="async" width="1080" height="1080"/><figcaption>04 · Cuidado com a mata</figcaption></figure><figure><img src="assets/images/po-registro-arvores.jpg" alt="Cuidado com as árvores — Pó de Vento" loading="lazy" decoding="async" width="1080" height="1080"/><figcaption>05 · Cuidado com as árvores</figcaption></figure><figure><img src="assets/images/po-registro-encontro.jpg" alt="Aprendizado na agrofloresta — Pó de Vento" loading="lazy" decoding="async" width="1080" height="1080"/><figcaption>06 · Aprendizado na agrofloresta</figcaption></figure><figure><img src="assets/images/po-registro-vivencia.jpg" alt="Vivências na natureza — Pó de Vento" loading="lazy" decoding="async" width="1080" height="1080"/><figcaption>07 · Vivências na natureza</figcaption></figure><figure><img src="assets/images/po-registro-floresta.jpg" alt="A floresta viva — Pó de Vento" loading="lazy" decoding="async" width="1080" height="1080"/><figcaption>08 · A floresta viva</figcaption></figure></div></section><section class="section"><div class="section-head">EM PARCERIA COM</div><div class="split"><div><h3>Fazenda Bicho Preguiça</h3><a class="underlined" href="https://www.instagram.com/fazendabichopreguica/" target="_blank" rel="noopener">@fazendabichopreguica</a></div><div><h3>Sítio Mangabeira</h3><a class="underlined" href="https://www.instagram.com/sitiomangabeira/" target="_blank" rel="noopener">@sitiomangabeira</a></div></div></section><section class="section"><div class="section-head">APOIE O PLANTIO</div><h2>Plante uma floresta <span style="color:#777">com a gente.</span></h2><p class="desc">Escolha uma contribuição e fale com o projeto para combinar a doação e o plantio de árvores e flores nativas.</p><div class="split"><div class="offer"><h3>5 árvores e flores nativas</h3><p class="value">R$ 100,00</p><a class="underlined" href="mailto:dverostudio@gmail.com?subject=Doação%20Pó%20de%20Vento%20-%20R$100">Quero contribuir</a></div><div class="offer"><h3>10 árvores e flores nativas</h3><p class="value">R$ 200,00</p><a class="underlined" href="mailto:dverostudio@gmail.com?subject=Doação%20Pó%20de%20Vento%20-%20R$200">Quero contribuir</a></div></div><div class="offer"><h3>Você escolhe o valor</h3><p>Para uma contribuição personalizada, converse com o projeto.</p><a class="underlined" href="mailto:dverostudio@gmail.com?subject=Contribuição%20personalizada%20Pó%20de%20Vento">Combinar contribuição</a></div></section></div></section></main>
+<section class="page" id="agendamento">
+  <div class="dvero-container">
+    <header class="inner-page-hero">
+      <div class="eyebrow">CONSULTORIA CRIATIVA E ESTRATÉGICA</div>
+      <h1>Uma conversa. Novos caminhos.</h1>
+      <p>Orientação para sua marca, seu posicionamento e suas decisões de design.</p>
+    </header>
+    <section class="consultoria-section" aria-label="Detalhes e agendamento da consultoria">
+      <div class="consultoria-cards">
+        <article class="consultoria-card">
+          <span class="card-num">01</span>
+          <h2>Para quem é</h2>
+          <p>Marcas naturais que precisam de clareza em posicionamento, rótulos ou lançamento.</p>
+        </article>
+        <article class="consultoria-card">
+          <span class="card-num">02</span>
+          <h2>Como funciona</h2>
+          <p>Conversa inicial gratuita de 30 minutos on-line para entender sua fase atual.</p>
+        </article>
+        <article class="consultoria-card">
+          <span class="card-num">03</span>
+          <h2>O que você leva</h2>
+          <p>Direção criativa inicial e definição do próximo passo ideal para sua marca.</p>
+        </article>
+      </div>
+      <div id="calendarMount">
+        <h2 class="calendar-heading">Escolha o melhor dia e horário</h2>
+        <div class="calendar-frame-box">
+          <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ13x3D0p1usOBzFSC6e4WrwiGeDpwa2U-U1ulY-k8Lbrc7K-xMwCMNuVkMMZAtvTEoiixm0Yrob?gv=true" title="Agendar consultoria com d’Verô Studio no Google Agenda" width="100%" height="700" loading="lazy"></iframe>
+        </div>
+        <p class="calendar-fallback">Se a agenda não abrir aqui, <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ13x3D0p1usOBzFSC6e4WrwiGeDpwa2U-U1ulY-k8Lbrc7K-xMwCMNuVkMMZAtvTEoiixm0Yrob?gv=true" target="_blank" rel="noopener noreferrer">abra o agendamento no Google Agenda</a>.</p>
+      </div>
+    </section>
+  </div>
+</section>
+<section class="page" id="blog"><div class="wrap"><div class="page-top"><div class="eyebrow">BLOG · D’VERÔ STUDIO</div><h1>Ideias para<br/>florescer.</h1><p>Reflexões sobre identidade visual, branding e embalagens para marcas com propósito.</p></div><section class="section"><div class="section-head">EM BREVE</div><h2>Um espaço para compartilhar.</h2><p class="desc">Estamos preparando conteúdos sobre processos criativos, essência de marca e design. Volte em breve para acompanhar as publicações.</p><a class="underlined" href="https://www.instagram.com/dverostudio/" target="_blank" rel="noopener">Acompanhar no Instagram</a></section></div></section><section class="page" id="sobre">
+  <div class="dvero-container">
+    <section class="sobre-hero" aria-label="Quem conduz a d’Verô Studio">
+      <div class="sobre-hero-grid">
+        <figure class="sobre-portrait">
+          <img src="assets/images/veronica-sobre.jpeg" alt="Verônica Liriel, criadora e estrategista criativa da d’Verô Studio" loading="lazy" decoding="async"/>
+        </figure>
+        <div class="sobre-bio">
+          <div class="eyebrow">QUEM CONDUZ · D’VERÔ STUDIO</div>
+          <h1>Marcas que nascem da terra vermelha.</h1>
+          <p>Natural de Arapongas, Verônica Liriel cresceu no chão fértil dos Pés Vermelhos — uma origem que inspira a d’Verô Studio a criar marcas que reconhecem suas raízes, respeitam sua essência e encontram espaço para florescer.</p>
+          <p>Com bacharelado e pós-graduação em Artes Visuais pela UEL, une sensibilidade artística, identidade visual e estratégia para marcas naturais, ecológicas e conscientes.</p>
+          <div class="hero-authority" aria-label="Credenciais">
+            <span>+13 anos no mercado</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>+300 clientes atendidos</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Arapongas, PR</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sobre-block" aria-labelledby="filosofia-heading">
+      <div class="sobre-block-header">
+        <div class="eyebrow">NOSSA FILOSOFIA</div>
+        <h2 id="filosofia-heading">Design com essência. Estratégia com propósito.</h2>
+      </div>
+      <div class="filosofia-grid">
+        <article class="filosofia-card">
+          <span class="card-num">01</span>
+          <h3>Soluções criativas</h3>
+          <p>Estratégia e sensibilidade para transformar a singularidade da sua marca em direção visual clara.</p>
+        </article>
+        <article class="filosofia-card">
+          <span class="card-num">02</span>
+          <h3>Alma e essência</h3>
+          <p>Identidades que nascem de dentro para fora, traduzindo valores reais e conexão com a natureza.</p>
+        </article>
+        <article class="filosofia-card">
+          <span class="card-num">03</span>
+          <h3>Atemporalidade</h3>
+          <p>Design feito para atravessar tendências passageiras e permanecer relevante ao longo dos anos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sobre-block" aria-labelledby="regeneracao-heading">
+      <div class="sobre-block-header">
+        <div class="eyebrow">PROJETOS COM PROPÓSITO</div>
+        <h2 id="regeneracao-heading">Da criação à regeneração.</h2>
+      </div>
+      <div class="regeneracao-grid">
+        <article class="regeneracao-card">
+          <div class="regeneracao-photo">
+            <img src="assets/images/po-de-vento-plantio.jpg" alt="Plantio de mudas nativas do Projeto Pó de Vento" loading="lazy" decoding="async"/>
+          </div>
+          <div class="regeneracao-body">
+            <h3>Projeto Pó de Vento</h3>
+            <p>Parte de cada trabalho apoia a regeneração das matas, o plantio de árvores e flores nativas e o cuidado com a biodiversidade.</p>
+            <a class="regeneracao-link" data-go="po-de-vento" href="#po-de-vento">Conhecer o projeto →</a>
+          </div>
+        </article>
+        <article class="regeneracao-card">
+          <div class="regeneracao-photo">
+            <img src="assets/images/po-de-vento-cuidado.jpg" alt="Cuidado com a terra e nascentes da iniciativa Água Azul" loading="lazy" decoding="async"/>
+          </div>
+          <div class="regeneracao-body">
+            <h3>Água Azul</h3>
+            <p>Iniciativa voltada à preservação de nascentes e rios, protegendo os caminhos essenciais onde a vida continua a florescer.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta-section" aria-labelledby="sobre-cta-heading">
+      <div class="final-cta-card">
+        <span class="final-cta-eyebrow">VAMOS CONVERSAR?</span>
+        <h2 id="sobre-cta-heading">Sua próxima fase merece uma identidade à altura.</h2>
+        <p>Conte sua história. Tudo pode começar com um briefing rápido ou uma conversa gratuita de 30 minutos.</p>
+        <div class="final-cta-actions">
+          <a class="btn-inverted-solid" data-go="briefing" href="#briefing">Quero florescer com a d'Verô</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</section><section class="page" id="projetos-com-proposito"><div class="wrap about-manual"><header class="page-top"><div class="eyebrow">PROJETOS COM PROPÓSITO</div><h1>Da criação à regeneração.</h1><p>Do desejo de ampliar o significado de seu trabalho, Verônica deu vida a duas iniciativas distintas, conectadas pelo mesmo compromisso com a natureza.</p></header><section class="about-chapter"><div class="purpose-projects"><article><div class="section-head">PÓ DE VENTO — REGENERAÇÃO DAS MATAS</div><h3>Pó de Vento</h3><p>Um projeto dedicado à regeneração das matas, ao plantio de árvores e flores e ao cuidado com a biodiversidade.</p><p>Representa o desejo de devolver à terra parte daquilo que ela oferece, cultivando novos ciclos de vida.</p><p>Porque toda floresta começa com a possibilidade de uma semente.</p><a class="underlined" href="#po-de-vento" data-go="po-de-vento">Conheça o projeto</a></article><article><div class="section-head">ÁGUA AZUL — PROTEÇÃO DAS ÁGUAS</div><h3>Água Azul</h3><p>Uma iniciativa voltada à preservação e ao cuidado com nascentes e rios, reconhecendo a água como fonte essencial para o equilíbrio da vida.</p><p>Seu propósito é contribuir para a proteção dos caminhos por onde a natureza continua a florescer.</p><p>Porque cuidar das águas é também cuidar de tudo aquilo que delas nasce.</p></article></div><div class="about-prose"><p>Por meio dessas iniciativas, Verônica destina parte dos recursos provenientes de seu trabalho para apoiar ações de preservação e regeneração ambiental.</p><p>São projetos independentes, mas unidos pela mesma essência: transformar o cuidado com a natureza em uma atitude que ultrapassa o discurso e encontra espaço na prática.</p></div></section></div></section><section class="page" id="contato"><div class="wrap"><div class="page-top"><div class="eyebrow">CONTATO</div><h1>Vamos conversar?</h1><p>Escolha o caminho que combina com o seu momento.</p></div><div class="section split"><article><h3>Quero uma proposta</h3><p>Conte sobre seu projeto para receber um orçamento personalizado.</p><a class="underlined" href="#briefing">Preencher Briefing Express</a></article><article><h3>Quero orientação</h3><p>Conheça a consultoria criativa e estratégica para sua marca.</p><a class="underlined" href="#agendamento">Agendar consultoria</a></article></div><p><a href="mailto:dverostudio@gmail.com">dverostudio@gmail.com</a> · <a href="https://www.instagram.com/dverostudio/" target="_blank" rel="noopener">Instagram</a></p></div></section><section class="page" id="po-de-vento"><div class="wrap"><div class="page-top"><img class="po-project-logo" src="assets/images/po-de-vento-logo.jpg" alt="Pó de Vento por Liriel Verônica" width="1003" height="1536" decoding="async"/><div class="eyebrow">PÓ DE VENTO · PLANTIO E REGENERAÇÃO</div><h1>Sua marca cresce.<br/><span style="color:#777">A terra floresce junto.</span></h1><p>O projeto que você cria com a d’Verô deixa uma semente no futuro. Parte de cada trabalho apoia o plantio de árvores e flores, ao lado de quem cuida da terra.</p></div><section class="section"><div class="section-head">DESIGN COM PROPÓSITO</div><h2>Ideias que <span style="color:#777">criam raízes.</span></h2><p class="desc">O Pó de Vento conecta criação, natureza e regeneração. O compromisso simbolizado pelo Amor à Terra se transforma em apoio ao plantio, ao cuidado contínuo e à recuperação das matas.</p><div class="nature-gallery po-project-gallery" id="po-project-gallery"><figure><img src="assets/images/po-registro-mudas.jpg" alt="Mudas para o plantio — Pó de Vento" loading="lazy" decoding="async" width="1080" height="1080"/><figcaption>01 · Mudas para o plantio</figcaption></figure><figure><img src="assets/images/po-registro-manejo.jpg" alt="Manejo da agrofloresta — Pó de Vento" loading="lazy" decoding="async" width="1080" height="1080"/><figcaption>02 · Manejo da agrofloresta</figcaption></figure><figure><img src="assets/images/po-registro-diversidade.jpg" alt="Diversidade de espécies — Pó de Vento" loading="lazy" decoding="async" width="1080" height="1080"/><figcaption>03 · Diversidade de espécies</figcaption></figure><figure><img src="assets/images/po-registro-mata.jpg" alt="Cuidado com a mata — Pó de Vento" loading="lazy" decoding="async" width="1080" height="1080"/><figcaption>04 · Cuidado com a mata</figcaption></figure><figure><img src="assets/images/po-registro-arvores.jpg" alt="Cuidado com as árvores — Pó de Vento" loading="lazy" decoding="async" width="1080" height="1080"/><figcaption>05 · Cuidado com as árvores</figcaption></figure><figure><img src="assets/images/po-registro-encontro.jpg" alt="Aprendizado na agrofloresta — Pó de Vento" loading="lazy" decoding="async" width="1080" height="1080"/><figcaption>06 · Aprendizado na agrofloresta</figcaption></figure><figure><img src="assets/images/po-registro-vivencia.jpg" alt="Vivências na natureza — Pó de Vento" loading="lazy" decoding="async" width="1080" height="1080"/><figcaption>07 · Vivências na natureza</figcaption></figure><figure><img src="assets/images/po-registro-floresta.jpg" alt="A floresta viva — Pó de Vento" loading="lazy" decoding="async" width="1080" height="1080"/><figcaption>08 · A floresta viva</figcaption></figure></div></section><section class="section"><div class="section-head">EM PARCERIA COM</div><div class="split"><div><h3>Fazenda Bicho Preguiça</h3><a class="underlined" href="https://www.instagram.com/fazendabichopreguica/" target="_blank" rel="noopener">@fazendabichopreguica</a></div><div><h3>Sítio Mangabeira</h3><a class="underlined" href="https://www.instagram.com/sitiomangabeira/" target="_blank" rel="noopener">@sitiomangabeira</a></div></div></section><section class="section"><div class="section-head">APOIE O PLANTIO</div><h2>Plante uma floresta <span style="color:#777">com a gente.</span></h2><p class="desc">Escolha uma contribuição e fale com o projeto para combinar a doação e o plantio de árvores e flores nativas.</p><div class="split"><div class="offer"><h3>5 árvores e flores nativas</h3><p class="value">R$ 100,00</p><a class="underlined" href="mailto:dverostudio@gmail.com?subject=Doação%20Pó%20de%20Vento%20-%20R$100">Quero contribuir</a></div><div class="offer"><h3>10 árvores e flores nativas</h3><p class="value">R$ 200,00</p><a class="underlined" href="mailto:dverostudio@gmail.com?subject=Doação%20Pó%20de%20Vento%20-%20R$200">Quero contribuir</a></div></div><div class="offer"><h3>Você escolhe o valor</h3><p>Para uma contribuição personalizada, converse com o projeto.</p><a class="underlined" href="mailto:dverostudio@gmail.com?subject=Contribuição%20personalizada%20Pó%20de%20Vento">Combinar contribuição</a></div></section></div></section></main>
 <footer class="site-footer">
   <div class="dvero-container">
     <div class="footer-grid">
@@ -1527,15 +2158,15 @@ html body .section-head {
 </footer>
 <script>
 const projects=[
-  {"name":"BARUÊ","type":"Embalagem · Cosméticos","image":"assets/images/portfolio-asset-3.jpg"},
-  {"name":"maí","type":"Rótulos · Cosméticos naturais","image":"assets/images/portfolio-asset-4.jpg"},
-  {"name":"ntv","type":"Identidade · Cosméticos naturais","image":"assets/images/portfolio-asset-5.jpg"},
-  {"name":"PAVA","type":"Rótulos · Cuidados capilares","image":"assets/images/portfolio-asset-6.jpg"},
-  {"name":"B’Star","type":"Rótulos · Embalagens","image":"assets/images/portfolio-asset-8.jpg"},
-  {"name":"Linha de produtos","type":"Rótulos · Embalagens","image":"assets/images/portfolio-asset-9.jpg"},
-  {"name":"Under da Tree","type":"Rótulos · Embalagens","image":"assets/images/portfolio-asset-10.jpg"},
-  {"name":"Arrudamor","type":"Identidade visual · Embalagens","image":"assets/images/portfolio-asset-11.jpg"},
-  {"name":"BIOT","type":"Identidade visual · Embalagens","image":"assets/images/portfolio-asset-12.jpg"}
+  {"name":"BARUÊ","type":"Embalagem · Cosméticos","image":"assets/images/portfolio-asset-3.jpg","categories":"rotulos cosmetica"},
+  {"name":"maí","type":"Rótulos · Cosméticos naturais","image":"assets/images/portfolio-asset-4.jpg","categories":"rotulos cosmetica"},
+  {"name":"ntv","type":"Identidade · Cosméticos naturais","image":"assets/images/portfolio-asset-5.jpg","categories":"identidade cosmetica"},
+  {"name":"PAVA","type":"Rótulos · Cuidados capilares","image":"assets/images/portfolio-asset-6.jpg","categories":"rotulos cosmetica"},
+  {"name":"B’Star","type":"Rótulos · Embalagens","image":"assets/images/portfolio-asset-8.jpg","categories":"rotulos"},
+  {"name":"Linha de produtos","type":"Rótulos · Embalagens","image":"assets/images/portfolio-asset-9.jpg","categories":"rotulos"},
+  {"name":"Under da Tree","type":"Rótulos · Embalagens","image":"assets/images/portfolio-asset-10.jpg","categories":"rotulos"},
+  {"name":"Arrudamor","type":"Identidade visual · Embalagens","image":"assets/images/portfolio-asset-11.jpg","categories":"identidade rotulos"},
+  {"name":"BIOT","type":"Identidade visual · Embalagens","image":"assets/images/portfolio-asset-12.jpg","categories":"identidade rotulos"}
 ];
 
 const homeCuratedProjects=[
@@ -1548,12 +2179,26 @@ function homeCard(p){
   return `<a class="portfolio-home-card" data-go="portfolio" href="#portfolio"><div class="portfolio-home-photo"><img src="${p.image}" alt="Projeto ${p.name} — ${p.type}" loading="lazy" decoding="async"/></div><div class="portfolio-home-meta"><h3>${p.name}</h3><span>${p.type}</span></div></a>`;
 }
 
-function card(p,i){
-  return `<article class="project ${i===2?'visual-wide':''}"><div class="portfolio-photo"><img src="${p.image}" alt="Projeto ${p.name} — ${p.type}" loading="lazy" decoding="async"></div><div class="project-meta"><h3>${p.name}</h3><small>${p.type}</small></div></article>`;
+function card(p){
+  return `<article class="portfolio-page-card" data-category="${p.categories}"><div class="portfolio-page-photo"><img src="${p.image}" alt="Projeto ${p.name} — ${p.type}" loading="lazy" decoding="async"/></div><div class="portfolio-page-meta"><h3>${p.name}</h3><small>${p.type}</small></div></article>`;
 }
 
 document.getElementById('homeProjects').innerHTML=homeCuratedProjects.map(homeCard).join('');
 document.getElementById('allProjects').innerHTML=projects.map(card).join('');
+
+// Interactive Portfolio Category Filters
+const filterPills=document.querySelectorAll('.filter-pill');
+const portfolioCards=document.querySelectorAll('#allProjects .portfolio-page-card');
+filterPills.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const selected=btn.dataset.filter;
+    filterPills.forEach(p=>p.setAttribute('aria-pressed',String(p===btn)));
+    portfolioCards.forEach(item=>{
+      const cats=(item.dataset.category||'').split(' ');
+      item.hidden=selected!=='all'&&!cats.includes(selected);
+    });
+  });
+});
 
 // Mobile Drawer
 const drawerOpenBtn=document.getElementById('drawerOpenBtn');
@@ -1691,5 +2336,4 @@ function updateQuestions(){
 serviceSelect.addEventListener('change',updateQuestions);
 updateQuestions();
 </script>
-<script id="about-reading-navigation">document.addEventListener('click',function(event){const button=event.target.closest('[data-about-scroll]');if(!button)return;const target=document.getElementById(button.dataset.aboutScroll);if(!target)return;target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});target.setAttribute('tabindex','-1');target.focus({preventScroll:true});});</script>
 </body></html>
